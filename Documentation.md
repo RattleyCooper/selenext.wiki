@@ -25,7 +25,7 @@ from SiteAutomations.Examples import GoogleExample, BingExample
 from Helpers.Contexts import quitting
 from selenium.webdriver.support.wait import WebDriverWait
 ```
-To get a hold of our `WebDriver` instance, we need to use the `env_driver` and `env` functions.  `env('BROWSER')` will return the name of the browser set in the `.env` file and `env_driver` takes the name of the browser, and returns
+  To get a hold of our `WebDriver` instance, we need to use the `env_driver` and `env` functions.  `env('BROWSER')` will return the name of the browser set in the `.env` file and `env_driver` takes the name of the browser, and returns
 the appropriate `WebDriver` instance.  The `quitting` function is used to open the `WebDriver` instance the same way you would open a file using `with`.  When you add all of this together, you get:
 ```python
 # This could be written as:
@@ -56,6 +56,6 @@ Now that we have a valid `WebDriver` instance, we can instantiate our `Controlle
     sleep(5)
 ```
 ## Controllers
-There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`](https://github.com/Wykleph/Slack/wiki/Documentation#threadedcommandfactory-and-commandfactory) objects. 
+  There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`](https://github.com/Wykleph/Slack/wiki/Documentation#threadedcommandfactory-and-commandfactory) objects. 
 
 ## `ThreadedCommandFactory` and `CommandFactory`
