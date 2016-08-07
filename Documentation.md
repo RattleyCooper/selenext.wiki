@@ -17,7 +17,9 @@ from Config.Environment import env, env_driver
 # Controllers are kept in the SiteAutomations folder.  These Controllers are used
 # to control the various web pages that need to be scraped.
 from SiteAutomations.Examples import GoogleExample, BingExample
-
+```
+A [Controller](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) controls a `WebDriver` instance.
+```python
 # The quitting contexts helps to `close()` and `quit` the WebDriver instance if 
 # something goes wrong.
 from Helpers.Contexts import quitting
@@ -56,4 +58,4 @@ Now that we have a valid `WebDriver` instance, we can instantiate our `Controlle
 ## Controllers
 There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`](https://github.com/Wykleph/Slack/wiki/Documentation#threadedcommandfactory-and-commandfactory) objects. 
 
-## ThreadedCommandFactory and CommandFactory
+## `ThreadedCommandFactory` and `CommandFactory`
