@@ -1,5 +1,13 @@
 # Documentation
 
+This is where you can learn how to use the Slack micro-framework to scrape the web good, and do other things good too.
+
+## `Models.py`
+[`Project/Models.py`](https://github.com/Wykleph/Slack/blob/master/Project/Models.py) holds your database models.  Since Slack uses the [`peewee` ORM](http://docs.peewee-orm.com/en/latest/), all we have to do is add our `peewee` models to the `Project/Models.py` file for migrations to work.  There is an example `User` model in the `Project/Models.py` file, but you can always refer to the [`Model` documentation for `peewee`](http://docs.peewee-orm.com/en/latest/peewee/models.html).  It's important not to mess with anything except the actual Models in the `Project/Models.py` file.
+
+## `Migrations.py`
+[`Project/Migrations.py`](https://github.com/Wykleph/Slack/blob/master/Project/Migrations.py) takes care of running database migrations.  It will inspect the `Project/Models.py` file for your database models, drop all the tables from your database, and recreate them based on what you have defined.  Just run the `Project/Migrations.py` file and it will perform the database migrations.  You can also use [`genesis.py`](https://github.com/Wykleph/Slack/wiki/Documentation#genesispy) to do the same thing.
+
 ## Single Threaded Automations 
 
 Here is an example of a single threaded automation.  First, we will import all the appropriate pieces.
@@ -165,7 +173,3 @@ If running the Job from the command line, it would look like this: `python genes
     python genesis.py run:migrations
     python genesis.py run:{CustomJobName}
 ```
-
-## Migrations
-
-## Models
