@@ -77,5 +77,32 @@ class Google(object):
         self.wait.until(lambda the_driver: the_driver.find_element_by_id('resultStats').is_displayed())
         return self
 ```
+Or, if you wanted to use one of the `CommandFactory` objects, it might look like this:
+```python
+from Helpers.Controllers import has_kwargs
+
+# Inherit from IndependentController to automatically get access to the `attach_driver` method.
+class ThreadedGoogleSearch(IndependentController):
+    def __init__(self, models):
+        self.models = models
+
+    # Using the @has_kwargs decorator allows keyword arguments to be
+    # passed to the method.  When you assemble a command pack for the
+    # CommandManager, just include an instance of the Kwargs object.
+    @has_kwargs
+    def do_search(self, search_term, some_kwarg='some value'):
+        print some_kwarg
+        self.driver.get('https://google.com')
+
+        # Type search
+        search_input = self.driver.find_element_by_name('q')
+        search_input.send_keys(search_term)
+
+        # Click search button.
+        search_button = self.driver.find_element_by_name('btnG')
+        search_button.click()
+        self.wait.until(lambda the_driver: the_driver.find_element_by_id('resultStats').is_displayed())
+        return self
+```
 
 ## `ThreadedCommandFactory` and `CommandFactory`
