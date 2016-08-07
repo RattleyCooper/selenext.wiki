@@ -14,11 +14,11 @@ from Project import Models
 # This is important if we want to create configurable web automations / scrapers.
 from Config.Environment import env, env_driver
 
-# Controllers are kept in the SiteAutomations folder.  These Controllers are used
-# to control the various web pages that need to be scraped.
+# Controllers utilize a `WebDriver` instance in order to control the various web 
+# pages that need to be scraped.
 from SiteAutomations.Examples import GoogleExample, BingExample
 ```
-A [Controller](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) controls a `WebDriver` instance.
+[Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) are kept in the SiteAutomations folder. 
 ```python
 # The quitting contexts helps to `close()` and `quit` the WebDriver instance if 
 # something goes wrong.
