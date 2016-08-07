@@ -55,7 +55,27 @@ Now that we have a valid `WebDriver` instance, we can instantiate our `Controlle
     bing_search.do_search('bing wiki')
     sleep(5)
 ```
+
 ## Controllers
-  There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`](https://github.com/Wykleph/Slack/wiki/Documentation#threadedcommandfactory-and-commandfactory) objects. 
+  There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`](https://github.com/Wykleph/Slack/wiki/Documentation#threadedcommandfactory-and-commandfactory) objects.  A basic controller might look something like:
+```python
+class Google(object):
+    def __init__(self, driver, wait):
+        self.driver = driver
+        self.wait = wait
+
+    def do_search(self, search_term):
+        self.driver.get('https://google.com')
+
+        # Type search
+        search_input = self.driver.find_element_by_name('q')
+        search_input.send_keys(search_term)
+
+        # Click search button.
+        search_button = self.driver.find_element_by_name('btnG')
+        search_button.click()
+        self.wait.until(lambda the_driver: the_driver.find_element_by_id('resultStats').is_displayed())
+        return self
+```
 
 ## `ThreadedCommandFactory` and `CommandFactory`
