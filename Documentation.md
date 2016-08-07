@@ -145,7 +145,7 @@ This will execute the `do_search` method on each controller, in their own thread
 ## Jobs
 Jobs allow you to create what are basically commands that are executed from the command line interface, or by using the `Project.Jobs.run_job` function.  Jobs must be kept in the `Projects/Jobs` directory, or they will not be found.  The only requirement in a Job file, is that it contains a `start_job` function.  You can add as much code as you want, or import whatever you need to get it done.  Jobs should be for doing things like seeding databases, or they could even be finite state machines for your Controllers.
 
-Here is an example of a Job:
+Here is an example of a Job(or you can check out the [example file](https://github.com/Wykleph/Slack/blob/master/Project/Jobs/ExampleJob.py)):
 
 ```python
 def start_job():
@@ -155,3 +155,17 @@ def start_job():
 If running the Job using the `run_job` function, the filename of the Job minus the extension is used in the function call.  `Projects/Jobs/ExampleJob.py`, for example, would be executed using `run_job('ExampleJob')`.
 
 If running the Job from the command line, it would look like this: `python genesis.py run:ExampleJob`
+
+## `genesis.py`
+`genesis.py` is a command line tool used to generate program stubs, run database migrations, and run custom [Jobs](https://github.com/Wykleph/Slack/wiki/Documentation#jobs).  Here are the supported commands so far:
+```
+    python genesis.py make:threaded-stub {filename}
+    python genesis.py make:managed-stub {filename}
+    python genesis.py make:stub {filename}
+    python genesis.py run:migrations
+    python genesis.py run:{CustomJobName}
+```
+
+## Migrations
+
+## Models
