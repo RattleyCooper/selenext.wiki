@@ -85,7 +85,7 @@ class Google(object):
         self.wait.until(lambda the_driver: the_driver.find_element_by_id('resultStats').is_displayed())
         return self
 ```
-Or, if you wanted to use one of the `CommandFactory` objects, it might look like this:
+Or, if you wanted to create `Command` objects with the `ThreadedCommandFactory` objects, it might look like this:
 ```python
 from Helpers.Controllers import has_kwargs
 
@@ -113,7 +113,7 @@ class ThreadedGoogleSearch(IndependentController):
         return self
 ```
 
-## `ThreadedCommandFactory` and `CommandFactory`
+## `ThreadedCommandFactory`, `CommandFactory`, and `Command`
 `ThreadedCommandFactory` and `CommandFactory` are used to create `Command` objects, which are used to execute `Controller` methods.  This facilitates the use of separate `WebDriver`s for each `Controller`(each controller gets it's own browser).  Both `CommandFactory` objects inherit from `BaseCommandFactory`, which sets up the `dict` like functionality, and also the base methods that make up the factories.  In order to use one of these factories, you must pass a `dict` of [Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) to the factory.
 ```python
 # Grab the Models that the Controllers need. They aren't used, just as an example.
