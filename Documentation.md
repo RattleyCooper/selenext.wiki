@@ -54,6 +54,6 @@ Now that we have a valid `WebDriver` instance, we can instantiate our `Controlle
     sleep(5)
 ```
 ## Controllers
-There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`]((https://github.com/Wykleph/Slack/wiki/_new#threadedcommandfactory-and-commandfactory)) objects. 
+There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`](https://github.com/Wykleph/Slack/wiki/Documentation#threadedcommandfactory-and-commandfactory) objects. 
 
 ## ThreadedCommandFactory and CommandFactory
