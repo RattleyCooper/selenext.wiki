@@ -106,3 +106,43 @@ class ThreadedGoogleSearch(IndependentController):
 ```
 
 ## `ThreadedCommandFactory` and `CommandFactory`
+`ThreadedCommandFactory` and `CommandFactory` are used to create `Command` objects, which are used to execute `Controller` methods.  This facilitates the use of separate `WebDriver`s for each `Controller`(each controller gets it's own browser).  Both `CommandFactory` objects inherit from `BaseCommandFactory`, which sets up the `dict` like functionality, and also the base methods that make up the factories.  In order to use one of these factories, you must pass a `dict` of [Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) to the factory.
+```python
+# Grab the Models that the Controllers need. They aren't used, just as an example.
+from Project import Models
+# Grab the Controllers.
+from SiteAutomations.Examples import GoogleExample, BingExample
+# And lastly the CommandFactory
+from Helpers.Commands import ThreadedCommandFactory
+
+# Here we set up the dict of controllers.
+controllers = {
+    'google': GoogleExample.ThreadedGoogleSearch(Models),
+    'bing': BingExample.ThreadedBingSearch(Models)
+}
+
+# Get the CommandFactory instance by passing it the Controllers.
+cmd_factory = ThreadedCommandFactory(controllers, logging=False)
+```
+Once we have a `CommandFactory`, we can create the `Command` instance.  The `Command` instance is used to execute the various commands(methods) your controllers have.  This is done by creating a `dict` of `tuple`s.  Use the same keys you used in the `dict` of Controllers.  Pass a function that takes a `Controller` as it's first argument, and this new `dict` to `cmd_factory.create_command`.
+```python
+# Setting up the Command pack.
+search_command = {
+    'google': ('google wiki',),  # note how single arguments still need to be passed as a tuple
+    'bing': ('bing wiki',)
+}
+# Here we pass an anonymous function as the fist argument,
+# and search_command as the second.
+cmd = cmd_factory.create_command(
+    lambda controller, *args: controller.do_search(*args), 
+    search_command
+)
+# Start the command!
+cmd.start()
+```
+This will execute the `do_search` method on each controller, in their own threads, meaning it will only take as long as the longest method to finish executing.
+
+## Jobs
+Jobs allow you to create what are basically commands that are executed from the command line interface, or by using the `Project.Jobs.run_job` function.  Jobs are kept in the `Projects/Jobs` directory.  
+
+If running the Job using the `run_job` function, the filename of the Job minus the extension is used in the function call.  `Projects/Jobs/ExampleJob.py`, for example, would be executed using `run_job('ExampleJob')`.
