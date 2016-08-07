@@ -143,6 +143,15 @@ cmd.start()
 This will execute the `do_search` method on each controller, in their own threads, meaning it will only take as long as the longest method to finish executing.
 
 ## Jobs
-Jobs allow you to create what are basically commands that are executed from the command line interface, or by using the `Project.Jobs.run_job` function.  Jobs are kept in the `Projects/Jobs` directory.  
+Jobs allow you to create what are basically commands that are executed from the command line interface, or by using the `Project.Jobs.run_job` function.  Jobs must be kept in the `Projects/Jobs` directory, or they will not be found.  The only requirement in a Job file, is that it contains a `start_job` function.  You can add as much code as you want, or import whatever you need to get it done.  Jobs should be for doing things like seeding databases, or they could even be finite state machines for your Controllers.
+
+Here is an example of a Job:
+
+```python
+def start_job():
+    print 'this is a job being executed!'
+```
 
 If running the Job using the `run_job` function, the filename of the Job minus the extension is used in the function call.  `Projects/Jobs/ExampleJob.py`, for example, would be executed using `run_job('ExampleJob')`.
+
+If running the Job from the command line, it would look like this: `python genesis.py run:ExampleJob`
