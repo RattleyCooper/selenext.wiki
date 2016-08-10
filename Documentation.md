@@ -1,14 +1,42 @@
-# Documentation
-
 This is where you can learn how to use the Slack micro-framework to scrape the web good, and do other things good too.
 
-## `Models.py`
-[`Project/Models.py`](https://github.com/Wykleph/Slack/blob/master/Project/Models.py) holds your database models.  Since Slack uses the [`peewee` ORM](http://docs.peewee-orm.com/en/latest/), all we have to do is add our `peewee` models to the `Project/Models.py` file for migrations to work.  There is an example `User` model in the `Project/Models.py` file, but you can always refer to the [`Model` documentation for `peewee`](http://docs.peewee-orm.com/en/latest/peewee/models.html).  It's important not to mess with anything except the actual Models in the `Project/Models.py` file.
+## Starting out
 
-## `Migrations.py`
-[`Project/Migrations.py`](https://github.com/Wykleph/Slack/blob/master/Project/Migrations.py) takes care of running database migrations.  It will inspect the `Project/Models.py` file for your database models, drop all the tables from your database, and recreate them based on what you have defined.  Just run the `Project/Migrations.py` file and it will perform the database migrations.  You can also use [`genesis.py`](https://github.com/Wykleph/Slack/wiki/Documentation#genesispy) to do the same thing.
+After [installing the library](https://github.com/Wykleph/Slack/blob/master/README.md#install), you'll need to generate a new project... 
 
-## Single Threaded Automations 
+## Generating a new project
+
+Open up a python console(or idle), do an import and call a function:
+
+```python
+from Slack import make_project
+make_project('some/folder/Some Awesome Project')
+```
+
+This will create the project folder, a `SiteAutomations` folder for your `Controllers`, and some files.
+
+### `.env`
+
+The `.env` file is used to hold static variables.  It's how you set up your database connection:
+
+```
+# DB_TYPE values: sql, mysql, postgresql, berkeley
+DB_TYPE=sql
+DB=default.db
+DB_HOST=localhost
+DB_PORT=3306
+DB_USERNAME=None
+DB_PASSWORD=None
+```
+
+### `models.py`
+
+`models.py` is where you put your [`peewee` models](http://docs.peewee-orm.com/en/latest/peewee/models.html).
+
+### `migrations.py`
+Finally, running the 'migrations.py` file will drop all the tables in your database(based on what is defined in `models.py`), then recreate them.  It's used in the database design side of things when you're developing.
+
+## Single Threaded Automations
 
 Here is an example of a single threaded automation.  First, we will import all the appropriate pieces.
 
@@ -16,21 +44,21 @@ Here is an example of a single threaded automation.  First, we will import all t
 from time import sleep
 
 # Database models used to interact with databases if needed.
-from Project import Models
+import models
 
 # The environment variable loader.  These variables can be set in the .env file.
 # This is important if we want to create configurable web automations / scrapers.
-from Config.Environment import env, env_driver
+from Slack.Environment import env, env_driver
 
 # Controllers utilize a `WebDriver` instance in order to control the various web 
 # pages that need to be scraped.
-from SiteAutomations.Examples import GoogleExample, BingExample
+from Slack.SiteAutomations.Examples import GoogleExample, BingExample
 ```
-[Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) are kept in the SiteAutomations folder. 
+[Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) are kept in the `SiteAutomations` folder.  In all of these examples, we are importing Slack's example controllers which are located at `Slack/SiteAutomations/Examples, so you can play with those, or write your own `Controller`s in the `SiteAutomations` folder in your projects folder.
 ```python
 # The quitting contexts helps to `close()` and `quit` the WebDriver instance if 
 # something goes wrong.
-from Helpers.Contexts import quitting
+from Slack.Helpers.Contexts import quitting
 from selenium.webdriver.support.wait import WebDriverWait
 ```
   To get a hold of our `WebDriver` instance, we need to use the `env_driver` and `env` functions.  `env('BROWSER')` will return the name of the browser set in the `.env` file and `env_driver` takes the name of the browser, and returns
@@ -87,7 +115,7 @@ class Google(object):
 ```
 Or, if you wanted to create `Command` objects with the `ThreadedCommandFactory` objects, it might look like this:
 ```python
-from Helpers.Controllers import has_kwargs
+from Slack.Helpers.Controllers import has_kwargs
 
 # Inherit from IndependentController to automatically get access to the `attach_driver` method.
 class ThreadedGoogleSearch(IndependentController):
@@ -117,11 +145,11 @@ class ThreadedGoogleSearch(IndependentController):
 `ThreadedCommandFactory` and `CommandFactory` are used to create `Command` objects, which are used to execute `Controller` methods.  This facilitates the use of separate `WebDriver`s for each `Controller`(each controller gets it's own browser).  Both `CommandFactory` objects inherit from `BaseCommandFactory`, which sets up the `dict` like functionality, and also the base methods that make up the factories.  In order to use one of these factories, you must pass a `dict` of [Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) to the factory.
 ```python
 # Grab the Models that the Controllers need. They aren't used, just as an example.
-from Project import Models
-# Grab the Controllers.
-from SiteAutomations.Examples import GoogleExample, BingExample
+import models
+# Grab the Example Controllers.
+from Slack.SiteAutomations.Examples import GoogleExample, BingExample
 # And lastly the CommandFactory
-from Helpers.Commands import ThreadedCommandFactory
+from Slack.Helpers.Commands import ThreadedCommandFactory
 
 # Here we set up the dict of controllers.
 controllers = {
@@ -149,27 +177,3 @@ cmd = cmd_factory.create_command(
 cmd.start()
 ```
 This will execute the `do_search` method on each controller, in their own threads, meaning it will only take as long as the longest method to finish executing.
-
-## Jobs
-Jobs allow you to create what are basically commands that are executed from the command line interface, or by using the `Project.Jobs.run_job` function.  Jobs must be kept in the `Projects/Jobs` directory, or they will not be found.  The only requirement in a Job file, is that it contains a `start_job` function.  You can add as much code as you want, or import whatever you need to get it done.  Jobs should be for doing things like seeding databases, or they could even be finite state machines for your Controllers.
-
-Here is an example of a Job(or you can check out the [example file](https://github.com/Wykleph/Slack/blob/master/Project/Jobs/ExampleJob.py)):
-
-```python
-def start_job():
-    print 'this is a job being executed!'
-```
-
-If running the Job using the `run_job` function, the filename of the Job minus the extension is used in the function call.  `Projects/Jobs/ExampleJob.py`, for example, would be executed using `run_job('ExampleJob')`.
-
-If running the Job from the command line, it would look like this: `python genesis.py run:ExampleJob`
-
-## `genesis.py`
-`genesis.py` is a command line tool used to generate program stubs, run database migrations, and run custom [Jobs](https://github.com/Wykleph/Slack/wiki/Documentation#jobs).  Here are the supported commands so far:
-```
-    python genesis.py make:threaded-stub {filename}
-    python genesis.py make:managed-stub {filename}
-    python genesis.py make:stub {filename}
-    python genesis.py run:migrations
-    python genesis.py run:{CustomJobName}
-```
