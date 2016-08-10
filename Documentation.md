@@ -13,7 +13,7 @@ from Slack import make_project
 make_project('some/folder/Some Awesome Project')
 ```
 
-This will create the project folder.  Inside the project folder there will be a `SiteAutomations` folder for your `Controllers`, and some project files.  
+This will create the project folder.  Inside the project folder there will be a `SiteAutomations` folder for your `Controllers`, and some project files.  In the example below, we import from Slack's example `SiteAutomations` folder.  When developing, you would write your Controllers in the `SiteAutomations` folder contained in your project.
 
 ## The Project Files
 
@@ -48,23 +48,26 @@ from time import sleep
 # Database models used to interact with databases if needed.
 import models
 
-# The environment variable loader.  These variables can be set in the .env file.
+# The environment variable loader.  These variables can be set in the .env file.  
 # This is important if we want to create configurable web automations / scrapers.
 from Slack.Environment import env, env_driver
 
-# Controllers utilize a `WebDriver` instance in order to control the various web 
-# pages that need to be scraped.
+# Pull in controllers from Slack's example SiteAutomations.
 from Slack.SiteAutomations.Examples import GoogleExample, BingExample
 ```
+
 [Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) are kept in the `SiteAutomations` folder.  In all of these examples, we are importing Slack's example controllers which are located at `Slack/SiteAutomations/Examples, so you can play with those, or write your own `Controller`s in the `SiteAutomations` folder in your projects folder.
+
 ```python
-# The quitting contexts helps to `close()` and `quit` the WebDriver instance if 
+# The quitting contexts helps to `close()` and `quit()` the WebDriver instance if 
 # something goes wrong.
 from Slack.Helpers.Contexts import quitting
 from selenium.webdriver.support.wait import WebDriverWait
 ```
+
   To get a hold of our `WebDriver` instance, we need to use the `env_driver` and `env` functions.  `env('BROWSER')` will return the name of the browser set in the `.env` file and `env_driver` takes the name of the browser, and returns
 the appropriate `WebDriver` instance.  The `quitting` function is used to open the `WebDriver` instance the same way you would open a file using `with`.  When you add all of this together, you get:
+
 ```python
 # This could be written as:
 #
