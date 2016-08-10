@@ -13,7 +13,7 @@ from Slack import make_project
 make_project('some/folder/Some Awesome Project')
 ```
 
-This will create the project folder.  Inside the project folder there will be a `SiteAutomations` folder for your `Controllers`, and some project files.  In the example below, we import from Slack's example `SiteAutomations` folder.  When developing, you would write your Controllers in the `SiteAutomations` folder contained in your project.
+This will create the project folder.  Inside the project folder there will be a `SiteAutomations` folder for your `Controllers`, a 'Jobs' folder, for running custom `Jobs`, and some project files.  In the example below, we import from Slack's example `SiteAutomations` folder.  When developing, you would write your Controllers in the `SiteAutomations` folder contained in your project.
 
 ## The Project Files
 
@@ -182,3 +182,40 @@ cmd = cmd_factory.create_command(
 cmd.start()
 ```
 This will execute the `do_search` method on each controller, in their own threads, meaning it will only take as long as the longest method to finish executing.
+
+## Jobs
+
+Jobs allow you to run pieces of code by calling `run_job('JobName')`.  Jobs are kept inside the `Jobs` folder of your project, as individual python files.  So long as these files contain a `start_job` function, when the Job's filename(without the extension) is passed to `run_job`, it will execute the `start_job` function.  What is actually happening, is `run_job` is importing the name you pass to it, then it extracts the `start_job` function and runs it for you.  This is super useful for doing common database operations.  Maybe you need to seed a database with some fake data, or maybe you need to clear some data out of the database every Sunday at midnight.  If you're using PyCharm, it's super simple to open a python console in your project folder, then run your jobs.
+
+```python
+from Slack.Project.Jobs import run_job
+run_job('ExampleJob')
+```
+
+Here is a what a custom job might look like.  Let's assume this file is called `UserSeeder.py`:
+
+```python
+import models
+from faker import Faker
+
+
+def start_job():
+    print 'starting user table seeder!'
+    fake = Faker()
+
+    # Create 10 fake users in the User table(doesn't actually exist)
+    for i in range(0, 10):
+        user = {
+            'name': fake.name(),
+            'address': fake.address()
+        }
+        models.User.create(**user)
+
+    print 'finished seeding users table!'
+```
+
+To run this job, we run the `run_job` function with the python file name:
+
+```python
+run_job('UserSeeder')
+```
