@@ -19,7 +19,7 @@ This will create the project folder.  Inside the project folder there will be a 
 
 ### `.env`
 
-The `.env` file is used to hold static variables.  It's how you set up your database connection:
+The `.env` file is used to hold static variables.  It's used for things like setting up your database connection, or holding API keys:
 
 ```
 # DB_TYPE values: sql, mysql, postgresql, berkeley
