@@ -1,6 +1,6 @@
 This is where you can learn how to use the Slack micro-framework to scrape the web good, and do other things good too.
 
-## Starting out
+# Starting out
 
 After [installing the library](https://github.com/Wykleph/Slack/blob/master/README.md#install), you'll need to generate a new project... 
 
