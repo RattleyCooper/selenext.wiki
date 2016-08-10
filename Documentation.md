@@ -13,7 +13,7 @@ from Slack import make_project
 make_project('some/folder/Some Awesome Project')
 ```
 
-This will create the project folder.  Inside the project folder there will be a `SiteAutomations` folder for your `Controllers`, and some files.  
+This will create the project folder.  Inside the project folder there will be a `SiteAutomations` folder for your `Controllers`, and some project files.  
 
 ## The Project Files
 
