@@ -40,7 +40,7 @@ Finally, running the 'migrations.py` file will drop all the tables in your datab
 
 ## Single Threaded Automations
 
-Here is an example of a single threaded automation.  First, we will import all the appropriate pieces.
+Here is an example of a single threaded automation.  If you want to learn about building multi-threaded automations, head the the [`ThreadedCommandFactory`](https://github.com/Wykleph/Slack/wiki/Documentation#threadedcommandfactory-commandfactory-and-command) section.  For the single-threaded automations, we need to import all the appropriate pieces.
 
 ```python
 from time import sleep
