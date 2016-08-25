@@ -36,7 +36,7 @@ DB_PASSWORD=None
 `models.py` is where you put your [`peewee` models](http://docs.peewee-orm.com/en/latest/peewee/models.html).
 
 ### `migrations.py`
-Finally, running the 'migrations.py` file will drop all the tables in your database(based on what is defined in `models.py`), then recreate them.  It's used in the database design side of things when you're developing.
+Finally, running the `migrations.py` file will drop all the tables in your database(based on what is defined in `models.py`), then recreate them.  It's used in the database design side of things when you're developing.
 
 ## Single Threaded Automations
 
