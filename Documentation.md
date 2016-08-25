@@ -36,7 +36,7 @@ DB_PASSWORD=None
 `models.py` is where you put your [`peewee` models](http://docs.peewee-orm.com/en/latest/peewee/models.html).
 
 ### `migrations.py`
-Finally, running the `migrations.py` file will drop all the tables in your database(based on what is defined in `models.py`), then recreate them.  It's used in the database design side of things when you're developing.  All this file does is import your `models`, then passes them to `Slack`s `migrate` function which takes care of the rest.  If you need to write [database seeders](https://en.wikipedia.org/wiki/Database_seeding), then you could add that to `migrations.py`.  I usually create an additional `Seed` module in my project's `Jobs` directory.  I place all my table seeder jobs into the `Seed` module, then run each seeder as a Job using `run_job('Seed.UserTable')`.
+Finally, running the `migrations.py` file will drop all the tables in your database(based on what is defined in `models.py`), then recreate them.  It's used in the database design side of things when you're developing.  All this file does is import your `models`, then passes them to `Slack`s `migrate` function which takes care of the rest.  If you need to write [database seeders](https://en.wikipedia.org/wiki/Database_seeding), then you could add that to `migrations.py`.  I usually create an additional `Seed` module in my project's [`Jobs`](https://github.com/Wykleph/Slack/wiki/Documentation#jobs) module.  I place all my table seeder jobs into the `Seed` module, then run each seeder as a Job using `run_job('Seed.UserTable')`.
 
 ## Single Threaded Automations
 
