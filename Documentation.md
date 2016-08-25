@@ -56,7 +56,7 @@ from Slack.Environment import env, env_driver
 from Slack.SiteAutomations.Examples import GoogleExample, BingExample
 ```
 
-[Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) are kept in the `SiteAutomations` folder.  In all of these examples, we are importing Slack's example controllers which are located at `Slack/SiteAutomations/Examples`, so you can play with those, or write your own `Controller`s in the `SiteAutomations` folder in your projects folder.
+[Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) are kept in the `SiteAutomations` folder.  In all of these examples, we are importing Slack's example controllers which are located at `Slack/SiteAutomations/Examples`, so you can play with those, or write your own `Controller`s in the `SiteAutomations` folder in your __projects__ folder.
 
 ```python
 # The quitting contexts helps to `close()` and `quit()` the WebDriver instance if 
