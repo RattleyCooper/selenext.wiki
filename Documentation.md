@@ -219,3 +219,27 @@ To run this job, we run the `run_job` function with the python file name:
 ```python
 run_job('UserSeeder')
 ```
+
+## Requests WebReader
+
+`WebReader` allows you to use the `find_element`/`find_elements` methods
+to retrieve `Requests.WebElement` instances.  These are different than
+a `selenium.WebElement` in the sense that interaction with the elements
+is not supported, but you can traverse the DOM and read information from 
+the elements in the same way.  That means that you can save resources by 
+using the requests helpers instead of firing up a selenium `WebDriver` 
+if all you are doing is scraping a non-interactive web-page:
+
+```python
+from Slack.Helpers.Requests import WebReader
+
+driver = WebReader()
+
+driver.get('http://docs.python-requests.org/en/master/')
+
+section = driver.find_element_by_class_name('section')
+print(section.text)
+print(section.get_attribute('id'))
+print(section.find_element_by_tag_name('p').text)
+print([e.text for e in section.find_elements_by_xpath('//*[@class="section"]')])
+```
