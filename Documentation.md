@@ -31,6 +31,36 @@ DB_USERNAME=None
 DB_PASSWORD=None
 ```
 
+You can also store python `list`s in the file, along with `dict`s:
+
+```
+# List
+CUSTOMERS[]:
+BOBLHEAD
+WOOGLE
+CUSTOMERS[END]
+
+# Dict
+PRICES{}:
+BOOK=15.95
+ORANGE=.75
+PRICES{END}
+```
+
+Import Slacks `env` function to access these values:
+
+```python
+from Slack.Environment import env
+
+float(env('PRICES')['BOOK'])
+```
+
+or if you want to transform the data as you get it, give it a callback function.
+
+```python
+env('PRICES', func=float)
+```
+
 ### `models.py`
 
 `models.py` is where you put your [`peewee` models](http://docs.peewee-orm.com/en/latest/peewee/models.html).
