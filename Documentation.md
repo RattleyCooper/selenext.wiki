@@ -50,15 +50,17 @@ PRICES{END}
 Import Slacks `env` function to access these values:
 
 ```python
-from Slack.Environment import env
+>>> from Slack.Environment import env
 
-float(env('PRICES')['BOOK'])
+>>> float(env('PRICES')['BOOK'])
+>>> '15.95'
 ```
 
 or if you want to transform the data as you get it, give it a callback function.
 
 ```python
-env('DB_PORT', func=int)
+>>> env('DB_PORT', func=int)
+>>> 3306
 ```
 
 ### `models.py`
