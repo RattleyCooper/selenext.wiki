@@ -53,7 +53,7 @@ Import Slacks `env` function to access these values:
 >>> from Slack.Environment import env
 
 >>> float(env('PRICES')['BOOK'])
->>> '15.95'
+>>> 15.95
 ```
 
 or if you want to transform the data as you get it, give it a callback function.
@@ -62,6 +62,8 @@ or if you want to transform the data as you get it, give it a callback function.
 >>> env('DB_PORT', func=int)
 >>> 3306
 ```
+
+This isn't meant to be used as a complex datastore, it's main purpose is for setting up configurations for applications in a way that makes the data easily accessible.
 
 ### `models.py`
 
