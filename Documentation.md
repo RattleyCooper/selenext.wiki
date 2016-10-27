@@ -9,8 +9,8 @@ After [installing the library](https://github.com/Wykleph/Slack/blob/master/READ
 Open up a python console(or idle), do an import and call a function:
 
 ```python
-from Slack import make_project
-make_project('some/folder/Some Awesome Project')
+>>> from Slack import make_project
+>>> make_project('some/folder/Some Awesome Project')
 ```
 
 This will create the project folder.  Inside the project folder there will be a `SiteAutomations` folder for your `Controllers`, a `Jobs` folder, for [running custom `Jobs`](https://github.com/Wykleph/Slack/wiki/Documentation#jobs), and some project files.  In the example below, we import from Slack's example `SiteAutomations` folder.  When developing, you would write your Controllers in the `SiteAutomations` folder contained in your project.
