@@ -261,7 +261,7 @@ to retrieve `Requests.WebElement` instances.  These are different than
 a `selenium.WebElement` in the sense that interaction with the elements
 is not supported, but you can traverse the DOM and read information from 
 the elements in the same way.  That means that you can save resources by 
-using the requests helpers instead of firing up a selenium `WebDriver` 
+using the requests helpers, instead of firing up a selenium `WebDriver`, 
 if all you are doing is scraping a non-interactive web-page:
 
 ```python
