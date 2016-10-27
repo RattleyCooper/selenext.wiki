@@ -58,7 +58,7 @@ float(env('PRICES')['BOOK'])
 or if you want to transform the data as you get it, give it a callback function.
 
 ```python
-env('PRICES', func=float)
+env('DB_PORT', func=int)
 ```
 
 ### `models.py`
