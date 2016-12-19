@@ -347,7 +347,7 @@ with quitting(env_driver(env('BROWSER'))()) as driver:
     free_search_page = Page(driver, 'free_search.json', file=True)
 ```
 
-Next, we Check to see if we are on the right page.  If the `Page` instance has its `__bool__` method invoked, it will check to make sure that each one of the elements that have been defined for the page can be found by the driver.
+Next, we check to see if we are on the right page.  If the `Page` instance has its `__bool__` method invoked, it will check to make sure that each one of the elements that have been defined for the page can be found by the driver.
 
 ```python
     if not free_search_page:
