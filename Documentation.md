@@ -312,7 +312,7 @@ Example JSON.  Let's assume it's in a file called `free_search.json`:
     },
     "item_titles": {
       "multiple": true,
-      "bind": "str"
+      "bind": "str",
       "lookup_method": "xpath",
       "lookup_target": "//li[@class='result-row']"
     },
