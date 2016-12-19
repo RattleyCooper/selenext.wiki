@@ -312,15 +312,25 @@ Example JSON.  Let's assume it's in a file called `free_search.json`:
     },
     "item_titles": {
       "multiple": true,
+      "bind": "str"
       "lookup_method": "xpath",
       "lookup_target": "//li[@class='result-row']"
+    },
+    "range_from": {
+      "bind": ["decimal", "Decimal"],
+      "lookup_method": "class_name",
+      "selector": "rangeFrom"
+    },
+    "range_to": {
+      "bind": "int",
+      "lookup_method": "class_name",
+      "selector": "rangeTo"
     }
   }
 }
-
 ```
 
-You can see that each element is name, has a `lookup_method`, and a `lookup_target`.  One of them even includes the `multiple` attribute which allows multiple elements to be selected.  Basically, any of the `find_element_by_` methods can be called by setting the `lookup_method`(`id`, `name`, `class_name`, etc.) and the `lookup_target`.  Now that we have our page defined, let's interact with it!  First we need to pull in some of the various pieces.
+You can see that each element is named and, has a `lookup_method`, and a `lookup_target`.  One of them even includes the `multiple` attribute which allows multiple elements to be selected.  Basically, any of the `find_element_by_` methods can be called by setting the `lookup_method`(`id`, `name`, `class_name`, etc.) and the `lookup_target`.  Now that we have our page defined, let's interact with it!  First we need to pull in some of the various pieces.
 
 ```python
 from time import sleep
@@ -364,3 +374,29 @@ Now we check to see if the search input exists.  Since accessing an element dire
     for name in free_search_page.item_titles:
         print(name.text)
 ```
+
+If an element exists within a frame, you can define that as well.  The `free_search.json` example does not have any elements inside of a frame, but I will give an example of how this can be defined below.
+
+```
+{
+  "root": "https://somewebsitewithframes.com",
+  "elements": {
+    "some_input": {
+      "selector": "input",
+      "lookup_method": "id",
+      "frame": {
+        "selector": "results",
+        "lookup_method": "id",
+        "frame": {
+          "selector": "content",
+          "lookup_method": "name"
+        }
+      }
+    }
+  }
+}
+```
+
+The `Page` defined above has an `input` element that exists in a `frame`.  Not only that, the `frame` the element exists in is sitting in its own `frame`.  So in order for the `WebDriver` to find the element, it must first find the `content` `frame`, then find the `results` `frame` in order to locate the `input` element.
+
+Soon, you should have the ability to select parent elements that can be used for more complex element selections within your JSON data structure.
