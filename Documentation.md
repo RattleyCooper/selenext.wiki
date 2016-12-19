@@ -298,7 +298,7 @@ Each `Page` requires valid JSON with a `root` url and the page's `elements`(unle
 
 Example JSON.  Let's assume it's in a file called `free_search.json`:
 
-```
+```json
 {
   "root": "https://portland.craigslist.org/search/zip",
   "elements": {
@@ -377,7 +377,7 @@ Now we check to see if the search input exists.  Since accessing an element dire
 
 If an element exists within a frame, you can define that as well.  The `free_search.json` example does not have any elements inside of a frame, but I will give an example of how this can be defined below.
 
-```
+```json
 {
   "root": "https://somewebsitewithframes.com",
   "elements": {
