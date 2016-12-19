@@ -277,3 +277,90 @@ print(section.get_attribute('id'))
 print(section.find_element_by_tag_name('p').text)
 print([e.text for e in section.find_elements_by_xpath('//*[@class="section"]')])
 ```
+
+## `human_click`, `human_fill` and `randomly_waits
+
+`randomly_waits` is a decorator that will make a method or function wait a random amount of time between 0.99 seconds and 3.01 seconds.  You can use it on controller methods to enable human like behavior.  `human_click` and `human_fill` are wrappers around `selenium.WebElement`'s `click` and `send_keys` methods that do just this.  Here is `human_fill` defined:
+
+```python
+from Slack.Helpers.Controllers import randomly_waits
+
+@randomly_waits
+def human_fill(element, text)
+    return element.send_keys(text)
+```
+
+## Using the `Page` object
+
+A `Page` object is used to access parts of a webpage in an object oriented way.  You define the root url of the webpage in question, and how the driver should find the elements you would like to interact with.  The `Page` object will fetch the elements as you need them.  
+
+Each `Page` requires valid JSON with a `root` url and the page's `elements`(unless more things are added later).  
+
+Example JSON.  Let's assume it's in a file called `free_search.json`:
+
+```
+{
+  "root": "https://portland.craigslist.org/search/zip",
+  "elements": {
+    "search_input": {
+      "lookup_method": "id",
+      "lookup_target": "query"
+      },
+    "search_button": {
+      "lookup_method": "xpath",
+      "lookup_target": "//button[@class='searchbtn changed_input clickme']"
+    },
+    "item_titles": {
+      "multiple": true,
+      "lookup_method": "xpath",
+      "lookup_target": "//li[@class='result-row']"
+    }
+  }
+}
+
+```
+
+You can see that each element is name, has a `lookup_method`, and a `lookup_target`.  One of them even includes the `multiple` attribute which allows multiple elements to be selected.  Basically, any of the `find_element_by_` methods can be called by setting the `lookup_method`(`id`, `name`, `class_name`, etc.) and the `lookup_target`.  Now that we have our page defined, let's interact with it!  First we need to pull in some of the various pieces.
+
+```python
+from time import sleep
+from Slack.Environment import env, env_driver
+from Slack.Helpers import Page
+from Slack.Helpers.Contexts import quitting
+from Slack.Helpers.Controllers import human_fill, human_click
+
+
+# Set up the WebDriver instance.  I'm using Chrome in my .env file.
+with quitting(env_driver(env('BROWSER'))()) as driver:
+
+    # Instantiate the `Page` object and give it that JSON from before.
+    free_search_page = Page(driver, 'free_search.json', file=True)
+```
+
+Next, we Check to see if we are on the right page.  If the `Page` instance has its `__bool__` method invoked, it will check to make sure that each one of the elements that have been defined for the page can be found by the driver.
+
+```python
+    if not free_search_page:
+        # An instance of `Page` also wraps a `WebDriver`'s `get` method as well.
+        free_search_page.get(free_search_page.root)
+```
+
+Now we check to see if the search input exists.  Since accessing an element directly from the `Page` instance will result in a selenium web element being returned, and an error being thrown if it is not found, the `PageElement` instances have an `exists` method that can be used to check if the elements exist on the current page or not.  These `PageElement` instances can be checked directly through the `view` attribute on the `Page` instance.
+
+```python
+    if free_search_page.view.search_input.exists():
+        human_fill(free_search_page.search_input, 'lumber')
+        # or free_search_page.search_input.send_keys('lumber') 
+        # if you didn't read about `human_click` or `human_fill`.
+
+    # Wait until the button appears.
+    while not free_search_page.view.search_button.exists():
+        sleep(1)
+
+    # Click the search button.
+    human_click(free_search_page.search_button)
+
+    # Look at the titles.
+    for name in free_search_page.item_titles:
+        print(name.text)
+```
