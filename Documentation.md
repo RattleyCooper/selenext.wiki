@@ -1,19 +1,19 @@
-This is where you can learn how to use the Slack micro-framework to scrape the web good, and do other things good too.
+This is where you can learn how to use the selenext micro-framework to scrape the web good, and do other things good too.
 
 # Starting out
 
-After [installing the library](https://github.com/Wykleph/Slack/blob/master/README.md#install), you'll need to generate a new project... 
+After [installing the library](https://github.com/Wykleph/selenext/blob/master/README.md#install), you'll need to generate a new project... 
 
 ## Generating a new project
 
 Open up a python console(or idle), do an import and call a function:
 
 ```python
->>> from Slack import make_project
+>>> from selenext import make_project
 >>> make_project('~/some/folder/Some Awesome Project')
 ```
 
-This will create the project folder.  Inside the project folder there will be a `SiteAutomations` folder for your `Controllers`, a `Jobs` folder, for [running custom `Jobs`](https://github.com/Wykleph/Slack/wiki/Documentation#jobs), and some project files.  In the example below, we import from Slack's example `SiteAutomations` folder.  When developing, you would write your Controllers in the `SiteAutomations` folder contained in your project.
+This will create the project folder.  Inside the project folder there will be a `SiteAutomations` folder for your `Controllers`, a `Jobs` folder, for [running custom `Jobs`](https://github.com/Wykleph/selenext/wiki/Documentation#jobs), and some project files.  In the example below, we import from selenext's example `SiteAutomations` folder.  When developing, you would write your Controllers in the `SiteAutomations` folder contained in your project.
 
 ## The Project Files
 
@@ -47,10 +47,10 @@ ORANGE=.75
 PRICES{END}
 ```
 
-Import Slacks `env` function to access these values:
+Import selenexts `env` function to access these values:
 
 ```python
->>> from Slack.Environment import env
+>>> from selenext.Environment import env
 
 >>> float(env('PRICES')['BOOK'])
 >>> 15.95
@@ -70,11 +70,11 @@ This isn't meant to be used as a complex datastore, it's main purpose is for set
 `models.py` is where you put your [`peewee` models](http://docs.peewee-orm.com/en/latest/peewee/models.html).
 
 ### `migrations.py`
-Finally, running the `migrations.py` file will drop all the tables in your database(based on what is defined in `models.py`), then recreate them.  It's used in the database design side of things when you're developing.  All this file does is import your `models`, then passes them to `Slack`s `migrate` function which takes care of the rest.  If you need to write [database seeders](https://en.wikipedia.org/wiki/Database_seeding), then you could add that to `migrations.py`.  I usually create an additional `Seed` module in my project's [`Jobs`](https://github.com/Wykleph/Slack/wiki/Documentation#jobs) module.  I place all my table seeder jobs into the `Seed` module, then run each seeder as a Job using `run_job('Seed.UserTable')`.
+Finally, running the `migrations.py` file will drop all the tables in your database(based on what is defined in `models.py`), then recreate them.  It's used in the database design side of things when you're developing.  All this file does is import your `models`, then passes them to `selenext`s `migrate` function which takes care of the rest.  If you need to write [database seeders](https://en.wikipedia.org/wiki/Database_seeding), then you could add that to `migrations.py`.  I usually create an additional `Seed` module in my project's [`Jobs`](https://github.com/Wykleph/selenext/wiki/Documentation#jobs) module.  I place all my table seeder jobs into the `Seed` module, then run each seeder as a Job using `run_job('Seed.UserTable')`.
 
 ## Single Threaded Automations
 
-Here is an example of a single threaded automation.  If you want to learn about building multi-threaded automations, head the the [`ThreadedCommandFactory`](https://github.com/Wykleph/Slack/wiki/Documentation#threadedcommandfactory-commandfactory-and-command) section.  For the single-threaded automations, we need to import all the appropriate pieces.
+Here is an example of a single threaded automation.  If you want to learn about building multi-threaded automations, head the the [`ThreadedCommandFactory`](https://github.com/Wykleph/selenext/wiki/Documentation#threadedcommandfactory-commandfactory-and-command) section.  For the single-threaded automations, we need to import all the appropriate pieces.
 
 ```python
 from time import sleep
@@ -84,18 +84,18 @@ import models
 
 # The environment variable loader.  These variables can be set in the .env file.  
 # This is important if we want to create configurable web automations / scrapers.
-from Slack.Environment import env, env_driver
+from selenext.Environment import env, env_driver
 
-# Pull in controllers from Slack's example SiteAutomations.
-from Slack.SiteAutomations.Examples import GoogleExample, BingExample
+# Pull in controllers from selenext's example SiteAutomations.
+from selenext.SiteAutomations.Examples import GoogleExample, BingExample
 ```
 
-[Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) are kept in the `SiteAutomations` folder.  In all of these examples, we are importing Slack's example controllers which are located at `Slack/SiteAutomations/Examples`, so you can play with those, or write your own `Controller`s in the `SiteAutomations` folder in your __projects__ folder.
+[Controllers](https://github.com/Wykleph/selenext/wiki/Documentation#controllers) are kept in the `SiteAutomations` folder.  In all of these examples, we are importing selenext's example controllers which are located at `selenext/SiteAutomations/Examples`, so you can play with those, or write your own `Controller`s in the `SiteAutomations` folder in your __projects__ folder.
 
 ```python
 # The quitting contexts helps to `close()` and `quit()` the WebDriver instance if 
 # something goes wrong.
-from Slack.Helpers.Contexts import quitting
+from selenext.Helpers.Contexts import quitting
 from selenium.webdriver.support.wait import WebDriverWait
 ```
 
@@ -132,7 +132,7 @@ Now that we have a valid `WebDriver` instance, we can instantiate our `Controlle
 ```
 
 ## Controllers
-  There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`](https://github.com/Wykleph/Slack/wiki/Documentation#threadedcommandfactory-and-commandfactory) objects.  A basic controller might look something like:
+  There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`](https://github.com/Wykleph/selenext/wiki/Documentation#threadedcommandfactory-and-commandfactory) objects.  A basic controller might look something like:
 ```python
 class Google(object):
     def __init__(self, driver, wait):
@@ -154,7 +154,7 @@ class Google(object):
 ```
 Or, if you wanted to create `Command` objects with the `ThreadedCommandFactory` objects, it might look like this:
 ```python
-from Slack.Helpers.Controllers import has_kwargs
+from selenext.Helpers.Controllers import has_kwargs
 
 # Inherit from IndependentController to automatically get access to the `attach_driver` method.
 class ThreadedGoogleSearch(IndependentController):
@@ -181,14 +181,14 @@ class ThreadedGoogleSearch(IndependentController):
 ```
 
 ## `ThreadedCommandFactory`, `CommandFactory`, and `Command`
-`ThreadedCommandFactory` and `CommandFactory` are used to create `Command` objects, which are used to execute `Controller` methods.  This facilitates the use of separate `WebDriver`s for each `Controller`(each controller gets it's own browser).  Both `CommandFactory` objects inherit from `BaseCommandFactory`, which sets up the `dict` like functionality, and also the base methods that make up the factories.  In order to use one of these factories, you must pass a `dict` of [Controllers](https://github.com/Wykleph/Slack/wiki/Documentation#controllers) to the factory.
+`ThreadedCommandFactory` and `CommandFactory` are used to create `Command` objects, which are used to execute `Controller` methods.  This facilitates the use of separate `WebDriver`s for each `Controller`(each controller gets it's own browser).  Both `CommandFactory` objects inherit from `BaseCommandFactory`, which sets up the `dict` like functionality, and also the base methods that make up the factories.  In order to use one of these factories, you must pass a `dict` of [Controllers](https://github.com/Wykleph/selenext/wiki/Documentation#controllers) to the factory.
 ```python
 # Grab the Models that the Controllers need. They aren't used, just as an example.
 import models
 # Grab the Example Controllers.
-from Slack.SiteAutomations.Examples import GoogleExample, BingExample
+from selenext.SiteAutomations.Examples import GoogleExample, BingExample
 # And lastly the CommandFactory
-from Slack.Helpers.Commands import ThreadedCommandFactory
+from selenext.Helpers.Commands import ThreadedCommandFactory
 
 # Here we set up the dict of controllers.
 controllers = {
@@ -222,7 +222,7 @@ This will execute the `do_search` method on each controller, in their own thread
 Jobs allow you to run pieces of code by calling `run_job('JobName')`.  Jobs are kept inside the `Jobs` folder of your project, as individual python files.  So long as these files contain a `start_job` function, when the Job's filename(without the extension) is passed to `run_job`, it will execute the `start_job` function.  What is actually happening, is `run_job` is importing the name you pass to it, then it extracts the `start_job` function and runs it for you.  This is super useful for doing common database operations.  Maybe you need to seed a database with some fake data, or maybe you need to clear some data out of the database every Sunday at midnight.  If you're using PyCharm, it's super simple to open a python console in your project folder, then run your jobs.
 
 ```python
-from Slack.Project.Jobs import run_job
+from selenext.Project.Jobs import run_job
 run_job('ExampleJob')
 ```
 
@@ -265,7 +265,7 @@ using the requests helpers, instead of firing up a selenium `WebDriver`,
 if all you are doing is scraping a non-interactive web-page:
 
 ```python
-from Slack.Helpers.Requests import WebReader
+from selenext.Helpers.Requests import WebReader
 
 driver = WebReader()
 
@@ -283,7 +283,7 @@ print([e.text for e in section.find_elements_by_xpath('//*[@class="section"]')])
 `randomly_waits` is a decorator that will make a method or function wait a random amount of time between 0.99 seconds and 3.01 seconds.  You can use it on controller methods to enable human like behavior.  `human_click` and `human_fill` are wrappers around `selenium.WebElement`'s `click` and `send_keys` methods that do just this.  Here is `human_fill` defined:
 
 ```python
-from Slack.Helpers.Controllers import randomly_waits
+from selenext.Helpers.Controllers import randomly_waits
 
 @randomly_waits
 def human_fill(element, text)
@@ -334,10 +334,10 @@ You can see that each element is named and, has a `lookup_method`, and a `lookup
 
 ```python
 from time import sleep
-from Slack.Environment import env, env_driver
-from Slack.Helpers import Page
-from Slack.Helpers.Contexts import quitting
-from Slack.Helpers.Controllers import human_fill, human_click
+from selenext.Environment import env, env_driver
+from selenext.Helpers import Page
+from selenext.Helpers.Contexts import quitting
+from selenext.Helpers.Controllers import human_fill, human_click
 
 
 # Set up the WebDriver instance.  I'm using Chrome in my .env file.
