@@ -305,7 +305,7 @@ Example JSON.  Let's assume it's in a file called `free_search.json`:
     "search_input": {
       "lookup_method": "id",
       "lookup_target": "query"
-      },
+    },
     "search_button": {
       "lookup_method": "xpath",
       "lookup_target": "//button[@class='searchbtn changed_input clickme']"
