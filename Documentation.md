@@ -430,7 +430,7 @@ Everything works the same except now we add a dict of `states`.
 
 ```json
 {
-  "login_root": "https://reddit.com",
+  "login_url": "https://reddit.com",
   "elements": {
     "login_link": {
       "selector": "Log in or sign up",
@@ -516,7 +516,7 @@ Using the JSON example above, we can write an automation like this:
 
 ```python
 if not page.state.login_link_displayed():
-    page.get(page.login_root)
+    page.get(page.login_url)
     page.state.login_link_displayed.wait()
 
 page.login_link.click()
