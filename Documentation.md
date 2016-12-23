@@ -419,3 +419,110 @@ You can even select elements using `parent` elements:
   }
 }
 ```
+
+## `PageStateContainer` and `PageState` objects
+
+`PageStateContainer` holds `PageState` instances and makes them accessible as attributes.
+
+`PageState` objects can be used to check if the web page is in a pre-defined state.  You 
+can define this in the same JSON used for the `Page` object.  Here is JSON example for Reddit.  
+Everything works the same except now we add a dict of `states`.
+
+```json
+{
+  "login_root": "https://reddit.com",
+  "elements": {
+    "login_link": {
+      "selector": "Log in or sign up",
+      "lookup_method": "link_text"
+    },
+    "username_input": {
+      "selector": "user_login",
+      "lookup_method": "id"
+    },
+    "password_input": {
+      "selector": "passwd_login",
+      "lookup_method": "id"
+    },
+    "remember_me": {
+      "selector": "rem_login",
+      "lookup_method": "id"
+    },
+    "login_button": {
+      "selector": "button",
+      "lookup_method": "tag_name",
+      "parent": {
+        "selector": "login-form",
+        "lookup_method": "id"
+      }
+    },
+    "logout_link": {
+      "selector": "logout",
+      "lookup_method": "link_text"
+    },
+    "redditor_time": {
+      "selector": "age",
+      "lookup_method": "class_name"
+    },
+    "moderator_list": {
+      "selector": "side-mod-list",
+      "lookup_method": "id"
+    },
+    "user_profile_link": {
+      "selector": "user",
+      "lookup_method": "class_name"
+    }
+  },
+  "states": {
+    "login_form_displayed": {
+      "displayed": [
+        "username_input",
+        "password_input"
+      ]
+    },
+    "login_link_displayed": {
+      "displayed": [
+        "login_link"
+      ]
+    },
+    "login_finished": {
+      "appears": [
+        "logout_link"
+      ],
+      "displayed": [
+        "logout_link"
+      ],
+      "disappears": [
+        "username_input"
+      ]
+    },
+    "on_profile": {
+      "appears": [
+        "redditor_time",
+        "moderator_list"
+      ]
+    }
+  }
+}
+```
+
+Each `state` can contain any combination of the following named lists; "appears", "disappears", "displayed", and "not_displayed".  You can use the names of the `elements` you defined in these lists to define the state of a web page.
+
+“appears” means the element appears in the DOM, “disappears” means the element does not appear 
+in the DOM. “displayed” means the element is actually displayed on the screen, and “not_displayed” 
+means the element is no longer displayed on the screen.
+
+Using the JSON example above, we can write an automation like this:
+
+```python
+if not page.state.login_link_displayed():
+    page.get(page.login_root)
+    page.state.login_link_displayed.wait()
+
+page.login_link.click()
+page.state.login_form_displayed.wait()
+page.username_input.send_keys('some_user')
+page.password_input.send_keys('some_password')
+page.login_button.click()
+page.state.login_finished.wait(timeout=10)
+```
