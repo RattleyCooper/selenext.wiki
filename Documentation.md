@@ -399,4 +399,23 @@ If an element exists within a frame, you can define that as well.  The `free_sea
 
 The `Page` defined above has an `input` element that exists in a `frame`.  Not only that, the `frame` the element exists in is sitting in its own `frame`.  So in order for the `WebDriver` to find the element, it must first find the `content` `frame`, then find the `results` `frame` in order to locate the `input` element.
 
-Soon, you should have the ability to select parent elements that can be used for more complex element selections within your JSON data structure.
+You can even select elements using `parent` elements:
+
+```json
+{
+  "elements": {
+    "search_input": {
+      "selector": "query",
+      "lookup_method": "id",
+      "parent": {
+        "selector": "div",
+        "lookup_method": "tag_name",
+        "parent": {
+          "selector": "body",
+          "lookup_method": "tag_name"
+        }
+      }
+    }
+  }
+}
+```
