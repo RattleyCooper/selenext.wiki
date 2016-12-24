@@ -422,7 +422,8 @@ You can even select elements using `parent` elements:
 
 ## `PageStateContainer` and `PageState` objects
 
-`PageStateContainer` holds `PageState` instances and makes them accessible as attributes.
+`PageStateContainer` holds `PageState` instances and makes them accessible as attributes.  The `PageStateContainer` is automatically added to `Page` objects as the `state` attribute if you have
+defined page states in your JSON.
 
 `PageState` objects can be used to check if the web page is in a pre-defined state.  You 
 can define this in the same JSON used for the `Page` object.  Here is JSON example for Reddit.  
