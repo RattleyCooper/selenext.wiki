@@ -536,10 +536,11 @@ if not page.state.login_link_displayed():
 
 page.login_link.click()
 page.state.login_form_displayed.wait()
-page.username_input.send_keys('some_user')
-page.password_input.send_keys('some_password')
-page.login_button.click()
-page.state.login_finished.wait(timeout=10)
+if page.state.login_form_displayed():
+    page.username_input.send_keys('some_user')
+    page.password_input.send_keys('some_password')
+    page.login_button.click()
+    page.state.login_finished.wait(timeout=10)
 ```
 
 It's important to note that when checking if an element is displayed or enabled, the element must exist in the DOM or an error will be thrown.
