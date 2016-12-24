@@ -430,7 +430,7 @@ Everything works the same except now we add a dict of `states`.
 
 ```json
 {
-  "login_url": "https://reddit.com",
+  "login_root": "https://reddit.com",
   "elements": {
     "login_link": {
       "selector": "Log in or sign up",
@@ -475,42 +475,57 @@ Everything works the same except now we add a dict of `states`.
   },
   "states": {
     "login_form_displayed": {
+      "exists": [
+        "username_input",
+        "password_input"
+      ],
       "displayed": [
         "username_input",
         "password_input"
       ]
     },
     "login_link_displayed": {
+      "exists": [
+        "login_link"
+      ],
       "displayed": [
         "login_link"
       ]
     },
     "login_finished": {
-      "appears": [
+      "exists": [
         "logout_link"
       ],
       "displayed": [
         "logout_link"
       ],
-      "disappears": [
+      "absent": [
         "username_input"
       ]
     },
     "on_profile": {
-      "appears": [
+      "exists": [
         "redditor_time",
         "moderator_list"
+      ]
+    },
+    "logged_out": {
+      "exists": [
+        "login_link"
+      ],
+      "displayed": [
+        "login_link"
       ]
     }
   }
 }
 ```
 
-Each `state` can contain any combination of the following named lists; "appears", "disappears", "displayed", and "not_displayed".  You can use the names of the `elements` you defined in these lists to define the state of a web page.
+Each `state` can contain any combination of the following named lists; "exists", "absent", "displayed", "not_displayed", "enabled" and "disabled".  You can use the names of the `elements` you defined in these lists to define the state of a web page.
 
-“appears” means the element appears in the DOM, “disappears” means the element does not appear 
+“exists” means the element appears in the DOM, “absent” means the element does not appear 
 in the DOM. “displayed” means the element is actually displayed on the screen, and “not_displayed” 
-means the element is no longer displayed on the screen.
+means the element is no longer displayed on the screen.  "enabled" means the element is enabled in the DOM and "disabled" is the opposite.
 
 Using the JSON example above, we can write an automation like this:
 
