@@ -541,3 +541,5 @@ page.password_input.send_keys('some_password')
 page.login_button.click()
 page.state.login_finished.wait(timeout=10)
 ```
+
+It's important to note that when checking if an element is displayed or enabled, the element must exist in the DOM or an error will be thrown.
