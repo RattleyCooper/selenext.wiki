@@ -280,7 +280,9 @@ print([e.text for e in section.find_elements_by_xpath('//*[@class="section"]')])
 
 ### `human_click`, `human_fill` and `randomly_waits`
 
-`randomly_waits` is a decorator that will make a method or function wait a random amount of time between 0.99 seconds and 3.01 seconds.  You can use it on controller methods to enable human like behavior.  `human_click` and `human_fill` are wrappers around `selenium.WebElement`'s `click` and `send_keys` methods that do just this.  Here is `human_fill` defined:
+These are all part of the `selenext.Helpers.Controllers` module.
+
+`randomly_waits` is a decorator that will make a method or function wait a random amount of time between 0.99 seconds and 3.01 seconds.  You can use it on controller methods to enable more human-like behavior.  `human_click` and `human_fill` are wrappers around `selenium.WebElement`'s `click` and `send_keys` methods that do just this.  Here is `human_fill` defined:
 
 ```python
 from selenext.Helpers.Controllers import randomly_waits
