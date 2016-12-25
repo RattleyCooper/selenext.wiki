@@ -1,4 +1,4 @@
-This is where you can learn how to use the selenext micro-framework to scrape the web good, and do other things good too.
+This is where you can learn how to use the selenext micro-framework to scrape the web good, and do other things good too.  It's important to read through the entire documentation to get a full idea as to what the framework is capable of so far.  Some of the cooler features are near the end of the documentation.
 
 # Starting out
 
