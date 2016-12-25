@@ -1,4 +1,4 @@
-This is where you can learn how to use the selenext micro-framework to scrape the web good, and do other things good too.  It's important to read through the entire documentation to get a full idea as to what the framework is capable of so far.  Some of the cooler features are near the end of the documentation, like the [`Page` object](https://github.com/Wykleph/selenext/wiki/Documentation#using-the-page-object) and the [Requests `WebReader`]().
+This is where you can learn how to use the selenext micro-framework to scrape the web good, and do other things good too.  It's important to read through the entire documentation to get a full idea as to what the framework is capable of so far.  Some of the cooler features are near the end of the documentation, like the [`Page` object](https://github.com/Wykleph/selenext/wiki/Documentation#using-the-page-object) and the [Requests `WebReader`](https://github.com/Wykleph/selenext/wiki/Documentation#requests-webreader).
 
 # Starting out
 
