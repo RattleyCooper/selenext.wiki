@@ -132,7 +132,7 @@ Now that we have a valid `WebDriver` instance, we can instantiate our `Controlle
 ```
 
 ## Controllers
-  There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`](https://github.com/Wykleph/selenext/wiki/Documentation#threadedcommandfactory-and-commandfactory) objects.  A basic controller might look something like:
+  There are 2 types of controllers.  The first type is really just a class that controls a `WebDriver` instance.  The other is a class that inherits from `IndependentController`, and controls a `WebDriver` instance.  The only difference is instances of `IndpendentController` attach their instance of `WebDriver` after they're instantiated using it's `attach_driver` method.  This facilitates the use of the [`ThreadedCommandFactory` and `CommandFactory`](https://github.com/Wykleph/selenext/wiki/Documentation#threadedcommandfactory-commandfactory-and-command) objects.  A basic controller might look something like:
 ```python
 class Google(object):
     def __init__(self, driver, wait):
