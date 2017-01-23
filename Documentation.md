@@ -296,9 +296,9 @@ def human_fill(element, text)
 
 A `Page` object is used to access parts of a webpage in an object oriented way.  You define the root url of the webpage in question, and how the driver should find the elements you would like to interact with.  The `Page` object will fetch the elements as you need them.  
 
-Each `Page` requires valid JSON with a `root` url and the page's `elements`(unless more things are added later).  
+Each `Page` requires valid `dict` with the page's `elements` and `states`.  
 
-Example JSON.  Let's assume it's in a file called `free_search.json`:
+In the examples, I use JSON which would then be loaded into a `dict` with `json.loads`.  Let's assume that JSON is in a file called `free_search.json`:
 
 ```json
 {
@@ -332,10 +332,11 @@ Example JSON.  Let's assume it's in a file called `free_search.json`:
 }
 ```
 
-You can see that each element is named and, has a `lookup_method`, and a `lookup_target`.  One of them even includes the `multiple` attribute which allows multiple elements to be selected.  Basically, any of the `find_element_by_` methods can be called by setting the `lookup_method`(`id`, `name`, `class_name`, etc.) and the `lookup_target`.  Now that we have our page defined, let's interact with it!  First we need to pull in some of the various pieces.
+You can see that each element is named and, has a `lookup_method`, and a `lookup_target`.  One of them even includes the `multiple` attribute which allows multiple elements to be selected.  If you wanted to grab a specific element out of the `multiple` elements in the list, you can set an `index`.  Basically, any of the `find_element_by_` methods can be called by setting the `lookup_method`(`id`, `name`, `class_name`, etc.) and the `lookup_target`.  Now that we have our page defined, let's interact with it!  First we need to pull in some of the various pieces.
 
 ```python
 from time import sleep
+from json import loads
 from selenext.Environment import env, env_driver
 from selenext.Helpers import Page
 from selenext.Helpers.Contexts import quitting
@@ -346,7 +347,10 @@ from selenext.Helpers.Controllers import human_fill, human_click
 with quitting(env_driver(env('BROWSER'))()) as driver:
 
     # Instantiate the `Page` object and give it that JSON from before.
-    free_search_page = Page(driver, 'free_search.json', file=True)
+    with open('free_search.json', 'r') as f:
+        json_string = f.read()
+        json_dict = loads(json_string)
+        free_search_page = Page(driver, json_dict)
 ```
 
 Next, we check to see if we are on the right page.  If the `Page` instance has its `__bool__` method invoked, it will check to make sure that each one of the elements that have been defined for the page can be found by the driver.
@@ -425,10 +429,10 @@ You can even select elements using `parent` elements:
 ## `PageStateContainer` and `PageState` objects
 
 `PageStateContainer` holds `PageState` instances and makes them accessible as attributes.  The `PageStateContainer` is automatically added to `Page` objects as the `state` attribute if you have
-defined page states in your JSON.
+defined page `states` in the `dict` used to instantiate the `Page` object..
 
 `PageState` objects can be used to check if the web page is in a pre-defined state.  You 
-can define this in the same JSON used for the `Page` object.  Here is JSON example for Reddit.  
+can define this in the same `dict` used for the `Page` object.  Here is JSON example for Reddit.  
 Everything works the same except now we add a dict of `states`.
 
 ```json
