@@ -257,10 +257,10 @@ run_job('UserSeeder')
 ## Requests WebReader
 
 `WebReader` allows you to use the `find_element`/`find_elements` methods
-to retrieve `Requests.WebElement` instances.  These are different than
-a `selenium.WebElement` in the sense that interaction with the elements
+to retrieve `Requests.WebElement` instances(this is a helper object within selenext, not Requests).  These are different than
+a `selenium.WebElement` in the sense that interaction with elements
 is not supported, but you can traverse the DOM and read information from 
-the elements in the same way.  That means that you can save resources by 
+the elements in the same way you would with a `selenium.WebElement` instance.  That means that you can save resources by 
 using the requests helpers, instead of firing up a selenium `WebDriver`, 
 if all you are doing is scraping a non-interactive web-page:
 
