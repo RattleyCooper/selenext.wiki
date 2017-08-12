@@ -306,17 +306,17 @@ In the examples, I use JSON which would then be loaded into a `dict` with `json.
   "elements": {
     "search_input": {
       "lookup_method": "id",
-      "lookup_target": "query"
+      "selector": "query"
     },
     "search_button": {
       "lookup_method": "xpath",
-      "lookup_target": "//button[@class='searchbtn changed_input clickme']"
+      "selector": "//button[@class='searchbtn changed_input clickme']"
     },
     "item_titles": {
       "multiple": true,
       "bind": "str",
       "lookup_method": "xpath",
-      "lookup_target": "//li[@class='result-row']"
+      "selector": "//li[@class='result-row']"
     },
     "range_from": {
       "bind": ["decimal", "Decimal"],
@@ -332,13 +332,13 @@ In the examples, I use JSON which would then be loaded into a `dict` with `json.
 }
 ```
 
-You can see that each element is named and, has a `lookup_method`, and a `lookup_target`.  One of them even includes the `multiple` attribute which allows multiple elements to be selected.  If you wanted to grab a specific element out of the `multiple` elements in the list, you can set an `index`.  Basically, any of the `find_element_by_` methods can be called by setting the `lookup_method`(`id`, `name`, `class_name`, etc.) and the `lookup_target`.  Now that we have our page defined, let's interact with it!  First we need to pull in some of the various pieces.
+You can see that each element is named and, has a `lookup_method`, and a `selector`.  One of them even includes the `multiple` attribute which allows multiple elements to be selected.  If you wanted to grab a specific element out of the `multiple` elements in the list, you can set an `index`.  Basically, any of the `find_element_by_` methods can be called by setting the `lookup_method`(`id`, `name`, `class_name`, etc.) and the `selector`.  Now that we have our page defined, let's interact with it!  First we need to pull in some of the various pieces.
 
 ```python
 from time import sleep
 from json import loads
 from selenext.Environment import env, env_driver
-from selenext.Helpers import Page
+from selenext.Helpers import load_page
 from selenext.Helpers.Contexts import quitting
 from selenext.Helpers.Controllers import human_fill, human_click
 
@@ -346,11 +346,8 @@ from selenext.Helpers.Controllers import human_fill, human_click
 # Set up the WebDriver instance.  I'm using Chrome in my .env file.
 with quitting(env_driver(env('BROWSER'))()) as driver:
 
-    # Instantiate the `Page` object and give it that JSON from before.
-    with open('free_search.json', 'r') as f:
-        json_string = f.read()
-        json_dict = loads(json_string)
-        free_search_page = Page(driver, json_dict)
+    # Instantiate the `Page` object and give it the path to the JSON file.
+    free_search_page = load_page('free_search.json', driver)
 ```
 
 Next, we check to see if we are on the right page.  If the `Page` instance has its `__bool__` method invoked, it will check to make sure that each one of the elements that have been defined for the page can be found by the driver.
