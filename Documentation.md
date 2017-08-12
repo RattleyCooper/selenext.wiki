@@ -67,7 +67,7 @@ This isn't meant to be used as a complex datastore, it's main purpose is for set
 
 ### `models.py`
 
-`models.py` is where you put your [`peewee` models](http://docs.peewee-orm.com/en/latest/peewee/models.html).
+`models.py` is where you put your [`peewee` database models](http://docs.peewee-orm.com/en/latest/peewee/models.html) if your automation requires database access.
 
 ### `migrations.py`
 Finally, running the `migrations.py` file will drop all the tables in your database(based on what is defined in `models.py`), then recreate them.  It's used in the database design side of things when you're developing.  All this file does is import your `models`, then passes them to `selenext`s `migrate` function which takes care of the rest.  If you need to write [database seeders](https://en.wikipedia.org/wiki/Database_seeding), then you could add that to `migrations.py`.  I usually create an additional `Seed` module in my project's [`Jobs`](https://github.com/Wykleph/selenext/wiki/Documentation#jobs) module.  I place all my table seeder jobs into the `Seed` module, then run each seeder as a Job using `run_job('Seed.UserTable')`.
