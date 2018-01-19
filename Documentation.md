@@ -423,6 +423,14 @@ You can even select elements using `parent` elements:
 }
 ```
 
+This is the equivalent of the following `selenium` script:
+
+```python
+body = driver.find_element_by_tag_name('body')
+div = body.find_element_by_tag_name('div')
+query = div.find_element_by_id('query')
+```
+
 ## `PageStateContainer` and `PageState` objects
 
 `PageStateContainer` holds `PageState` instances and makes them accessible as attributes.  The `PageStateContainer` is automatically added to `Page` objects as the `state` attribute if you have
